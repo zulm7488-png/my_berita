@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Berita</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">BeritaKu</div>
+
+        <ul class="menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="berita.html">Berita</a></li>
+            <li><a href="#">Trending</a></li>
+            <li><a href="#">Teknologi</a></li>
+            <li><a href="#">Olahraga</a></li>
+            <li><a href="admin.html">Admin</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Portal Berita Modern</h1>
+            <p>Informasi terbaru, cepat, dan terpercaya setiap hari.</p>
+
+            <a href="berita.html" class="btn">Baca Sekarang</a>
+        </div>
+    </section>
+
+    <!-- BERITA -->
+    <section class="news">
+        <iframe src="berita.html" style="width: 100%; border: none; min-height: 1200px;"></iframe>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 BeritaKu - Semua Hak Dilindungi</p>
+    </footer>
+
+    <script>
+        const newsUrl = 'data/news.json';
+        const newsContainer = document.getElementById('newsContainer');
+
+        function createCard(article) {
+            const card = document.createElement('div');
+            card.className = 'card';
+
+            const img = document.createElement('img');
+            img.src = article.image;
+            img.alt = article.title;
+            card.appendChild(img);
+
+            const content = document.createElement('div');
+            content.className = 'card-content';
+
+            const title = document.createElement('h3');
+            title.textContent = article.title;
+            content.appendChild(title);
+
+            const text = document.createElement('p');
+            text.textContent = article.text;
+            content.appendChild(text);
+
+            const link = document.createElement('a');
+            link.href = article.link;
+            link.textContent = 'Baca Selengkapnya';
+            content.appendChild(link);
+
+            card.appendChild(content);
+            return card;
+        }
+
+        async function loadNews() {
+            try {
+                const response = await fetch(newsUrl);
+                const data = await response.json();
+                newsContainer.innerHTML = '';
+
+                if (!Array.isArray(data) || data.length === 0) {
+                    newsContainer.innerHTML = '<p class="loading">Belum ada berita tersedia.</p>';
+                    return;
+                }
+
+                data.forEach(article => {
+                    newsContainer.appendChild(createCard(article));
+                });
+            } catch (error) {
+                newsContainer.innerHTML = '<p class="loading">Tidak dapat memuat berita. Pastikan file data/news.json tersedia.</p>';
+                console.error(error);
+            }
+        }
+
+        loadNews();
+    </script>
+</body>
+</html>
